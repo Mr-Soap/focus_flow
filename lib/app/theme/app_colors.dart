@@ -15,4 +15,6 @@ class AppColors {
   static const success = Color(0xFF2ECC71);
   static const warning = Color(0xFFFFC857);
   static const danger = Color(0xFFFF6B6B);
+  static const aqua = Color(0xff6CE5FF);
+  static const emerald = Color(0xff68F2C5);
 }

@@ -22,4 +22,10 @@ class AppGradients {
     end: Alignment.bottomRight,
     colors: [Color(0xCCFFFFFF), Color(0x88FFFFFF)],
   );
+
+  static const ocean = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xff3ABEF9), Color(0xff6CE5FF), Color(0xff68F2C5)],
+  );
 }

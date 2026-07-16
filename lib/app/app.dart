@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../features/home/home_page.dart';
+import '../features/home/presentation/pages/home_page.dart';
 import 'theme/app_theme.dart';
 
 class FocusFlowApp extends StatelessWidget {
