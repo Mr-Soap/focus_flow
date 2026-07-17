@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/app_typography.dart';
 import '../../../../core/widgets/cards/glass_card.dart';
 import '../../../../core/widgets/progress/progress_ring.dart';
 
@@ -9,7 +10,7 @@ class UsageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const GlassCard(
+    return GlassCard(
       child: Column(
         children: [
           ProgressRing(
@@ -17,8 +18,20 @@ class UsageCard extends StatelessWidget {
             value: "2h 15m",
             label: "Today's Usage",
           ),
-          SizedBox(height: AppSpacing.lg),
-          Text("Keep your focus today")
+
+          const SizedBox(height: AppSpacing.lg),
+
+          Text(
+            "Daily Limit",
+            style: AppTypography.caption,
+          ),
+
+          const SizedBox(height: AppSpacing.xs),
+
+          Text(
+            "5 Hours",
+            style: AppTypography.body,
+          ),
         ],
       ),
     );

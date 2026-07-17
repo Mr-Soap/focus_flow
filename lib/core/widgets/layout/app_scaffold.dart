@@ -7,12 +7,14 @@ class AppScaffold extends StatelessWidget {
   final Widget child;
   final PreferredSizeWidget? appBar;
   final Widget? floatingActionButton;
+  final Widget? bottomNavigationBar;
 
   const AppScaffold({
     super.key,
     required this.child,
     this.appBar,
     this.floatingActionButton,
+    this.bottomNavigationBar,
   });
 
   @override
@@ -30,6 +32,7 @@ class AppScaffold extends StatelessWidget {
           ),
         ),
       ),
+      bottomNavigationBar: bottomNavigationBar,
     );
   }
 }

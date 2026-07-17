@@ -1,19 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:focus_flow/features/home/domain/entities/app_usage.dart';
 
-import '../../../../app/theme/app_spacing.dart';
-import '../../../../app/theme/app_typography.dart';
 import '../../../../core/widgets/cards/glass_card.dart';
 
 class AppUsageTile extends StatelessWidget {
-  final Widget icon;
-  final String name;
-  final String time;
+  final AppUsage app;
 
   const AppUsageTile({
     super.key,
-    required this.icon,
-    required this.name,
-    required this.time,
+    required this.app,
   });
 
   @override
@@ -22,22 +17,15 @@ class AppUsageTile extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Row(
         children: [
-          SizedBox(
-            width: 48,
-            height: 48,
-            child: icon,
-          ),
-          const SizedBox(width: AppSpacing.md),
+          Icon(app.icon),
+
+          const SizedBox(width: 16),
+
           Expanded(
-            child: Text(
-              name,
-              style: AppTypography.body,
-            ),
+            child: Text(app.name),
           ),
-          Text(
-            time,
-            style: AppTypography.caption,
-          )
+
+          Text(app.formattedTime),
         ],
       ),
     );
