@@ -1,30 +1,54 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_spacing.dart';
-import '../../../../core/widgets/buttons/primary_button.dart';
+import 'quick_action_card.dart';
 
 class QuickActions extends StatelessWidget {
   const QuickActions({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       children: [
-        Expanded(
-          child: PrimaryButton(
-            text: "Add Limit",
-            icon: Icons.add_rounded,
-            onPressed: () {},
-          ),
+        // Upper Row
+        Row(
+          children: [
+            QuickActionCard(
+              icon: Icons.add_circle_outline_rounded,
+              title: "Add Limit",
+              onTap: () {},
+            ),
+
+            const SizedBox(width: AppSpacing.md),
+
+            QuickActionCard(
+              icon: Icons.bar_chart_rounded,
+              title: "Statistics",
+              onTap: () {},
+            ),
+          ],
         ),
-        const SizedBox(width: AppSpacing.md),
-        Expanded(
-          child: PrimaryButton(
-            text: "Statistics",
-            icon: Icons.bar_chart_rounded,
-            onPressed: () {},
-          ),
-        ),
+
+        const SizedBox(height: AppSpacing.md),
+
+        //Bottom Row
+        Row(
+          children: [
+            QuickActionCard(
+              icon: Icons.apps_rounded,
+              title: "My Apps",
+              onTap: () {},
+            ),
+
+            const SizedBox(width: AppSpacing.md),
+
+            QuickActionCard(
+              icon: Icons.settings_rounded,
+              title: "Settings",
+              onTap: () {},
+            )
+          ],
+        )
       ],
     );
   }

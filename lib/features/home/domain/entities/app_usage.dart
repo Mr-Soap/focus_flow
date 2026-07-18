@@ -4,11 +4,13 @@ class AppUsage {
   final String name;
   final int minutes;
   final IconData icon;
+  final double progress;
 
   const AppUsage({
     required this.name,
     required this.minutes,
     required this.icon,
+    required this.progress,
   });
 
   String get formattedTime {

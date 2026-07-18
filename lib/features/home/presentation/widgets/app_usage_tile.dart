@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:focus_flow/features/home/domain/entities/app_usage.dart';
 
+import 'package:focus_flow/app/theme/app_colors.dart';
+import 'package:focus_flow/app/theme/app_typography.dart';
+import 'package:focus_flow/features/home/domain/entities/app_usage.dart';
 import '../../../../core/widgets/cards/glass_card.dart';
+import '../../../../app/theme/app_spacing.dart';
 
 class AppUsageTile extends StatelessWidget {
   final AppUsage app;
@@ -14,18 +17,54 @@ class AppUsageTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
+      child: Column(
         children: [
-          Icon(app.icon),
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: Colors.white.withValues(alpha: .55),
+                child: Icon(
+                  app.icon,
+                  color: AppColors.primary,
+                )
+              ),
+          
+              const SizedBox(width: AppSpacing.md),
+          
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      app.name,
+                      style: AppTypography.body,
+                    ),
 
-          const SizedBox(width: 16),
+                    const SizedBox(height: 4),
 
-          Expanded(
-            child: Text(app.name),
+                    Text(
+                      app.formattedTime,
+                      style: AppTypography.caption,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
 
-          Text(app.formattedTime),
+          const SizedBox(height: AppSpacing.md),
+
+          ClipRRect(
+            borderRadius: BorderRadius.circular(99),
+            child: LinearProgressIndicator(
+              minHeight: 8,
+              value: app.progress,
+              borderRadius: BorderRadius.circular(20),
+              backgroundColor: Colors.white.withValues(alpha: 0.25),
+              valueColor: const AlwaysStoppedAnimation(AppColors.primary),
+            ),
+          ),
         ],
       ),
     );

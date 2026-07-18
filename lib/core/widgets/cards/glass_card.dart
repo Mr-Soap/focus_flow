@@ -26,6 +26,7 @@ class GlassCard extends StatelessWidget {
           children: [
             Container(
               padding: padding,
+              width: double.infinity,
               decoration: GlassEffect.decoration(),
               child: child,
             ),

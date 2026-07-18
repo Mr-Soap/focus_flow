@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
-import '../../../../app/theme/app_typography.dart';
 import '../../../../core/widgets/cards/glass_card.dart';
+import '../../../../core/widgets/cards/info_card.dart';
 import '../../../../core/widgets/progress/progress_ring.dart';
 
 class UsageCard extends StatelessWidget {
@@ -13,24 +14,48 @@ class UsageCard extends StatelessWidget {
     return GlassCard(
       child: Column(
         children: [
-          ProgressRing(
-            progress: .45,
-            value: "2h 15m",
-            label: "Today's Usage",
+          const ProgressRing(
+            progress: 0.45,
+            value: '2h 15m',
+            label: 'Today\'s Usage',
           ),
 
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.xl),
 
-          Text(
-            "Daily Limit",
-            style: AppTypography.caption,
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: const LinearProgressIndicator(
+              value: 0.45,
+              minHeight: 8,
+              backgroundColor: Colors.transparent,
+              valueColor: AlwaysStoppedAnimation(AppColors.primary),
+            ),
           ),
 
-          const SizedBox(height: AppSpacing.xs),
+          const SizedBox(height: AppSpacing.xl),
 
-          Text(
-            "5 Hours",
-            style: AppTypography.body,
+          Row(
+            children: const [
+              Expanded(
+                child: InfoCard(
+                  title: 'Daily Limit',
+                  value: '5 Hours',
+                  icon: Icons.timer_outlined,
+                  useGlass: false,
+                ),
+              ),
+
+              SizedBox(width: AppSpacing.lg),
+
+              Expanded(
+                child: InfoCard(
+                  title: 'Remaining',
+                  value: '2h 45m',
+                  icon: Icons.hourglass_bottom_rounded,
+                  useGlass: false,
+                ),
+              ),
+            ],
           ),
         ],
       ),
