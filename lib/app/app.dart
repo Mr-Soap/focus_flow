@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../features/home/presentation/pages/home_page.dart';
+import 'package:focus_flow/presentation/navigation/main_navigation.dart';
 import 'theme/app_theme.dart';
 
 class FocusFlowApp extends StatelessWidget {
@@ -12,7 +12,7 @@ class FocusFlowApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'FocusFlow',
       theme: AppTheme.light,
-      home: const HomePage(),
+      home: const MainNavigation(),
     );
   }
 }

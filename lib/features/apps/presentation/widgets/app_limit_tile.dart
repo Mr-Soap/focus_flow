@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+
+import '../../../../app/theme/app_spacing.dart';
+import '../../../../app/theme/app_typography.dart';
+import '../../../../core/widgets/cards/glass_card.dart';
+import '../../domain/entities/installed_app.dart';
+
+class AppLimitTile extends StatelessWidget {
+  final InstalledApp app;
+  final VoidCallback? onTap;
+
+  const AppLimitTile({
+    super.key,
+    required this.app,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: GlassCard(
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 24,
+              child: Icon(app.icon),
+            ),
+
+            const SizedBox(width: AppSpacing.md),
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    app.name,
+                    style: AppTypography.body,
+                  ),
+
+                  const SizedBox(height: AppSpacing.xs),
+
+                  Text(
+                    app.hasLimit
+                        ? "${app.limitMinutes} Minutes"
+                        : "No Limit",
+                    style: AppTypography.caption,
+                  ),
+                ],
+              ),
+            ),
+
+            const Icon(Icons.chevron_right_rounded),
+          ],
+        ),
+      ),
+    );
+  }
+}

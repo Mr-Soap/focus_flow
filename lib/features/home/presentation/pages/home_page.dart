@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:focus_flow/core/widgets/navigation/floating_navbar.dart';
 import 'package:focus_flow/core/widgets/text/section_title.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/widgets/layout/app_scaffold.dart';
@@ -10,28 +9,12 @@ import '../widgets/home_header.dart';
 import '../widgets/quick_actions.dart';
 import '../widgets/usage_card.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-
-  int currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      bottomNavigationBar: FloatingNavbar(
-        currentIndex: currentIndex,
-        onTap: (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
-      ),
       child: ListView(
         children: [
           HomeHeader(),
