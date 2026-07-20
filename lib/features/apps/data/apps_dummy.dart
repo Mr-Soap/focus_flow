@@ -5,31 +5,31 @@ import '../domain/entities/installed_app.dart';
 class AppsDummy {
   static const apps = [
     InstalledApp(
+      packageName: "com.instagram.android",
       name: "Instagram",
-      icon: Icons.camera_alt_rounded,
+      icon: Icons.camera_alt,
       limitMinutes: 30,
     ),
 
     InstalledApp(
-      name: "YouTube",
-      icon: Icons.play_circle_fill_rounded,
-      limitMinutes: 60,
+      packageName: "com.instagram.android",
+      name: "Instagram",
+      icon: Icons.camera_alt,
+      limitMinutes: 30,
     ),
 
     InstalledApp(
-      name: "TikTok",
-      icon: Icons.music_note_rounded,
+      packageName: "com.instagram.android",
+      name: "Instagram",
+      icon: Icons.camera_alt,
+      limitMinutes: 30,
     ),
 
     InstalledApp(
-      name: "Facebook",
-      icon: Icons.facebook_rounded,
-    ),
-
-    InstalledApp(
-      name: "WhatsApp",
-      icon: Icons.chat_rounded,
-      limitMinutes: 45,
+      packageName: "com.instagram.android",
+      name: "Instagram",
+      icon: Icons.camera_alt,
+      limitMinutes: 30,
     ),
   ];
 }

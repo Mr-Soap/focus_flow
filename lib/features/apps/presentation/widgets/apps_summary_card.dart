@@ -13,12 +13,17 @@ class AppsSummaryCard extends StatelessWidget {
     return GlassCard(
       child: Row(
         children: [
-          const CircleAvatar(
-            radius: 28,
-            backgroundColor: AppColors.primary,
-            child: Icon(
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: .15),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
               Icons.shield_outlined,
-              color: Colors.white,
+              color: AppColors.primary,
+              size: 28,
             ),
           ),
 
@@ -28,18 +33,11 @@ class AppsSummaryCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // protected apps
-                Text(
-                  'Protected Apps',
-                  style: AppTypography.caption,
-                ),
+                Text("Protected Apps", style: AppTypography.caption),
 
                 const SizedBox(height: AppSpacing.xs),
 
-                Text(
-                  '3 of 12 Apps',
-                  style: AppTypography.headline,
-                ),
+                Text("3 of 12 Apps", style: AppTypography.headline),
               ],
             ),
           ),
